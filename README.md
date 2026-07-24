@@ -1,6 +1,8 @@
-# Concierge Turístico Inteligente - Maceió/Alagoas 🌴
+# Guia Tur MCZ — Turismo Inteligente em Maceió/Alagoas 🌴
 
-Este é um projeto acadêmico de **RAG (Retrieval-Augmented Generation)** que atua como um assistente de turismo inteligente para Maceió e o estado de Alagoas. O sistema recebe as preferências do viajante (perfil, orçamento, interesse) e uma pergunta livre para formular recomendações detalhadas baseadas em uma base de conhecimento curada.
+Projeto acadêmico que utiliza **Streamlit** para criar uma interface interativa e **RAG (Retrieval-Augmented Generation)** para gerar recomendações turísticas inteligentes sobre Maceió e o estado de Alagoas.
+
+O sistema recebe as preferências do viajante (perfil, orçamento, interesse) e uma pergunta em linguagem natural para formular recomendações personalizadas baseadas em uma base de conhecimento curada.
 
 ---
 
@@ -24,6 +26,7 @@ projeto_final_oxetech/
 ├── .env.example               # Template de variáveis de ambiente
 ├── requirements.txt           # Dependências de bibliotecas Python
 ├── README.md                  # Documentação do projeto
+├── APRESENTACAO.md            # Roteiro de apresentação para os cursos
 │
 ├── documentos/
 │   └── base_maceio.md         # Base de conhecimento curada (Markdown)
@@ -34,7 +37,7 @@ projeto_final_oxetech/
     ├── parser.py              # Parsing estruturado do Markdown e extração de metadados
     ├── ingest.py              # Geração de embeddings e inserção no banco de dados
     ├── search.py              # Motor de busca (vetorial + filtros em memória + RAG LLM)
-    └── app.py                 # Interface interativa no Streamlit
+    └── app.py                 # Interface interativa no Streamlit (organizada em abas)
 ```
 
 ---
@@ -103,7 +106,7 @@ python src/ingest.py
 ```
 
 ### 5. Iniciando a Interface do Usuário
-Para inicializar o Concierge Turístico no Streamlit, execute:
+Para inicializar o Guia Tur MCZ no Streamlit, execute:
 
 ```bash
 streamlit run src/app.py
@@ -113,9 +116,9 @@ A aplicação abrirá no seu navegador no endereço: `http://localhost:8501`.
 
 ---
 
-## 💡 Destaques Acadêmicos da Implementação
+## 💡 Destaques da Implementação
 
-1. **Modularidade Limpa**: Divisão estrita de responsabilidades (`parser.py`, `database.py`, `ingest.py`, `search.py`, `app.py`).
-2. **Parser de Metadados customizado**: Em vez de usar splitters de texto cegos, o parser analisa a estrutura exata do markdown mantendo tags como *Localização*, *Avaliação*, *Preços* e *Público* como metadados ricos em JSON.
-3. **Filtro Híbrido Pragmático**: A busca vetorial localiza os melhores candidatos semânticos e, em seguida, filtros determinísticos filtram os resultados pelo perfil exato do usuário. Caso não haja matches exatos, a inteligência ativa um *fallback suave* com explicação do Concierge ao usuário.
-4. **Painel de Engenharia**: A interface do Streamlit exibe de forma transparente os Chunks recuperados diretamente do banco vetorial com seus respectivos **scores de similaridade**, demonstrando de forma clara o funcionamento interno do RAG.
+1. **Interface em Abas**: A aplicação é organizada em duas abas — "Concierge" (interface limpa para o usuário) e "Painel RAG" (detalhes técnicos para avaliação do funcionamento interno).
+2. **Parser de Metadados customizado**: Em vez de usar splitters de texto genéricos, o parser analisa a estrutura do markdown mantendo tags como *Localização*, *Avaliação*, *Preços* e *Público* como metadados em JSON.
+3. **Filtro Híbrido**: A busca vetorial localiza os melhores candidatos semânticos e, em seguida, filtros aplicam as preferências do usuário. Caso não haja correspondência exata, o sistema utiliza um *fallback* com as melhores alternativas disponíveis.
+4. **Painel de Engenharia**: A aba "Painel RAG" exibe os chunks recuperados do banco vetorial com seus **scores de similaridade**, permitindo visualizar o funcionamento interno do RAG em tempo real.
